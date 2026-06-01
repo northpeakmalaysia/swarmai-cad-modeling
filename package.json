@@ -1,0 +1,65 @@
+{
+  "name": "@swarmai/cad-modeling",
+  "version": "0.1.2",
+  "description": "SwarmAI plugin: text → CAD models & watertight 3D-printable parts (STL/3MF/STEP). Generate ANY custom part from code (mesh or B-rep), plus a Pelton turbine + parametric primitives; mass/interference inspection, real-slicer printability, visual verification, and progressive skill references. Engine: trimesh + manifold3d, optional build123d.",
+  "type": "module",
+  "main": "dist/index.js",
+  "repository": { "type": "git", "url": "git+https://github.com/northpeakmalaysia/swarmai-cad-modeling.git" },
+  "exports": {
+    ".": "./dist/index.js",
+    "./system-prompt": "./dist/system-prompt.js"
+  },
+  "files": [
+    "dist",
+    "python",
+    "references",
+    "swarmai-package.yaml",
+    "SKILL.md",
+    "SYSTEM_PROMPT.md",
+    "requirements.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "selftest": "node ./scripts/selftest.mjs"
+  },
+  "keywords": [
+    "swarmai",
+    "swarmai-plugin",
+    "cad",
+    "3d-printing",
+    "stl",
+    "turbine",
+    "trimesh",
+    "manifold3d"
+  ],
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "//peerDependencies": "Inlined at bundle time by publish-plugin.ps1's esbuild (src imports @swarmai/shared for zod + plugin-sdk for types). Not needed by operators at runtime — only zod (above) is.",
+  "peerDependencies": {
+    "@swarmai/plugin-sdk": ">=0.5.0",
+    "@swarmai/shared": ">=0.5.0"
+  },
+  "//devDependencies": "Building src/*.ts requires the SwarmAI monorepo workspace (@swarmai/plugin-sdk, @swarmai/shared). The shipped dist/ runs with only the `zod` dependency above.",
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "swarmai": {
+    "kind": "tool",
+    "toolset": "cad-modeling",
+    "tools": [
+      "cad_generate_turbine",
+      "cad_generate_primitive",
+      "cad_design",
+      "cad_inspect",
+      "cad_slice",
+      "cad_validate_stl",
+      "cad_print_guide"
+    ]
+  }
+}
